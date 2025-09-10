@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: employee-service
+  config:
+    import: configserver:http://localhost:8888
+
+server:
+  port: 8080
+
+# Zipkin tracing configuration
+spring.sleuth:
+  sampler:
+    probability: 1.0   # 100% of requests will be traced
+
+spring.zipkin:
+  base-url: http://localhost:9411   # URL of Zipkin server
+  sender-type: web
+  enabled: true
